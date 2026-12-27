@@ -50,9 +50,10 @@ async function loadPlans(){const{r,d}=await api("/api/plans");
       {plan_id:Number(box.dataset.plan),index:Number(box.dataset.index)})});
     loadPlans();loadStats();loadNotes();}));
 }
-async function loadNotes(){const{d}=await api("/api/notes");
+async function loadNotes(){const{r,d}=await api("/api/notes");
+  if(r.status===401){$("notes").innerHTML="<p>Sign in for notifications.</p>";return;}
   $("notes").innerHTML=(d.notes||[]).map(n=>`<p><b>${esc(n.title)}</b><br>${esc(n.body)}</p>`).join("")
-    ||"<p>Sign in for notifications.</p>";}
+    ||"<p>No notifications yet.</p>";}
 async function loadAudit(){const{r,d}=await api("/api/audit");
   $("auditlist").innerHTML=r.ok?(d.audit||[]).map(a=>
     `<p>${esc(new Date(a.created*1000).toLocaleString("en-GB"))} — ${esc(a.action)} — ${esc(a.detail)}</p>`).join("")

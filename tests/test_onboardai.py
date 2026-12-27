@@ -63,6 +63,10 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.call("/api/forgot", {"email": ""})[0], 400)
         self.assertEqual(self.call("/api/plans")[0], 401)
         self.assertEqual(self.call("/api/audit")[0], 401)
+        # Signed out: 401 so the UI can say "Sign in for notifications."
+        status, body, _ = self.call("/api/notes")
+        self.assertEqual(status, 401)
+        self.assertIn("Sign in", body["error"])
         status, _, cookie = self.call("/api/signup", {
             "name": "Test", "email": "test@example.com", "password": "TestUser2026!"})
         self.assertEqual(status, 201)
@@ -71,6 +75,15 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.call("/api/signup", {
             "name": "Test", "email": "test@example.com", "password": "TestUser2026!"})[0], 409)
         self.assertEqual(self.call("/api/audit", cookie=session)[0], 403)
+        # Signed in with none yet: 200 + empty, UI says "No notifications yet."
+        status, body, _ = self.call("/api/notes", cookie=session)
+        self.assertEqual(status, 200)
+        self.assertEqual(body["notes"], [])
+        with open(os.path.join(os.path.dirname(__file__), "..", "static", "app.js")) as f:
+            js = f.read()
+        self.assertIn("No notifications yet.", js)
+        self.assertIn('r.status===401',
+                      js.split("async function loadNotes")[1].split("async function loadAudit")[0])
         start = (date.today() + timedelta(days=10)).isoformat()
         payload = {"starter": "Alex", "department": "IT", "role_title": "Service Desk Analyst",
                    "start_date": start, "work_mode": "Hybrid",

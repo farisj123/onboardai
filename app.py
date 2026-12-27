@@ -201,7 +201,7 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/notes":
             u = self.user()
             if not u:
-                return self.sendj({"notes": []})
+                return self.sendj({"error": "Sign in for notifications."}, 401)
             c = db()
             return self.sendj({"notes": [dict(r) for r in c.execute(
                 "SELECT * FROM notes WHERE user_id=? ORDER BY id DESC LIMIT 20", (u["id"],))]})
