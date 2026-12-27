@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OnboardAI — New Starter IT Setup | Faris Ali Javed</title>
+<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/manifest.webmanifest"></head>
+<body>
+<header><a class="logo" href="/">🚀 OnboardAI</a>
+<nav><a href="#plan">New plan</a><a href="#queue">Checklists</a><a href="#chat">Chatbot</a><a href="#audit">Audit</a></nav>
+<div id="authbox"><a href="/signin">Sign in</a> <a class="btn" href="/signup">Sign up</a></div></header>
+<main>
+<section class="hero"><h1>New starter ready on day 1.</h1>
+<p>OnboardAI builds a secure IT setup checklist for every new starter — account, MFA, laptop,
+least-privilege software, security training and day-1 check-ins — with an AI readiness score
+and a friendly chatbot that never asks for passwords.</p>
+<div class="stats" id="stats"></div></section>
+
+<section id="auth" class="card" hidden>
+<h2 id="authtitle">Sign in</h2><p id="authmsg" role="alert"></p>
+<form id="authform">
+<label id="namelabel">Name <input id="name" autocomplete="name"></label>
+<label>Email <input id="email" type="email" autocomplete="email"></label>
+<label id="pwlabel">Password <input id="password" type="password" autocomplete="current-password"></label>
+<label id="codelabel" hidden>Reset code <input id="code" inputmode="numeric"></label>
+<button class="btn" type="submit" id="authbtn">Sign in</button></form>
+<p><a href="/signup">Create account</a> · <a href="/signin">Sign in</a> · <a href="/forgot">Forgot password</a></p>
+</section>
+
+<section id="plan" class="card"><h2>Create onboarding plan</h2>
+<p>Use a first name or staff reference only — do not enter identity documents, passwords or sensitive personal data.</p>
+<form id="planform">
+<label>Starter name / reference <input id="starter" required maxlength="80"></label>
+<label>Department <select id="department"><option>IT</option><option>Finance</option><option>HR</option>
+<option>NHS / Healthcare</option><option>Customer Service</option><option>Operations</option><option>Other</option></select></label>
+<label>Role <input id="role_title" required maxlength="80" placeholder="e.g. IT Support Engineer"></label>
+<label>Start date <input id="start_date" type="date" required></label>
+<label>Work mode <select id="work_mode"><option>On-site</option><option>Hybrid</option><option>Remote</option></select></label>
+<label class="check"><input id="laptop_ready" type="checkbox"> Laptop confirmed ready</label>
+<label class="check"><input id="manager_named" type="checkbox"> Manager / buddy confirmed</label>
+<button class="btn" type="submit">Build checklist</button></form><p id="planmsg" role="alert"></p></section>
+
+<section id="chat" class="card"><h2>Ask OnboardAI</h2>
+<p>Try “How do I set up MFA?” Never share passwords, PINs or codes.</p>
+<div id="chatlog" aria-live="polite"></div>
+<form id="chatform"><label>Question <input id="chatinput" maxlength="500"></label>
+<button class="btn" type="submit">Ask</button></form></section>
+
+<section id="queue" class="card"><h2>Onboarding checklists</h2>
+<button class="btn" id="refresh" type="button">Refresh</button><div id="plans"></div></section>
+
+<section class="card"><h2>Notifications</h2><div id="notes"></div></section>
+<section id="audit" class="card"><h2>Audit trail (IT admin/agent only)</h2><div id="auditlist"></div></section>
+</main>
+<footer>© 2026 Faris Ali Javed. All rights reserved. OnboardAI is an original project; demo data is labelled.
+Demo user: demo@onboardai.app / DemoUser2026! · Demo IT admin: admin@onboardai.app / DemoAdmin2026!</footer>
+<script src="/app.js"></script></body></html>
