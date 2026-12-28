@@ -211,7 +211,7 @@ class H(BaseHTTPRequestHandler):
         if f.is_file() and ROOT in f.resolve().parents:
             b = f.read_bytes()
             ct = {".html": "text/html", ".css": "text/css", ".js": "application/javascript",
-                  ".webmanifest": "application/manifest+json"}.get(f.suffix, "text/plain")
+                  ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json"}.get(f.suffix, "text/plain")
             self.send_response(200)
             self.send_header("Content-Type", ct)
             self.send_header("Content-Length", str(len(b)))

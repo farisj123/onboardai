@@ -1,5 +1,7 @@
 # OnboardAI — New Starter IT Setup Checklist & Chatbot
 
+<p><img src="static/logo.svg" alt="OnboardAI logo" width="96" height="96"></p>
+
 Copyright (c) 2026 Faris Ali Javed. All rights reserved.
 
 OnboardAI helps companies get new starters ready on day 1: a secure IT setup
